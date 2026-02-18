@@ -3,8 +3,8 @@ import { Metadata } from "next";
 import { Suspense } from "react";
 
 export const metadata: Metadata = {
-  title: "Abaarso Tech University - Sign In",
-  description: "Sign in to Abaarso Tech University",
+  title: "E-Sarif App - Sign In",
+  description: "Sign in to E-Sarif App",
 };
 
 export default function SignIn() {

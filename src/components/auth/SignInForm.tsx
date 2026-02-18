@@ -74,16 +74,16 @@ export default function SignInForm() {
           <div className="mb-5 sm:mb-8">
             <Link href="/" className="inline-block mb-5">
               <Image
-                src="/logo/logo%20abaarso.png"
-                alt="Logo"
+                src="/logo/App%20Size%20250x150-01.png"
+                alt="E-Sarif App Logo"
                 width={160}
-                height={44}
+                height={96}
                 className="object-contain h-10 w-auto"
                 priority
               />
             </Link>
             <h1 className="mb-2 font-semibold text-gray-800 text-title-sm dark:text-white/90 sm:text-title-md">
-              Abaarso Tech University
+              E-Sarif App
             </h1>
             <p className="text-sm text-gray-500 dark:text-gray-400">
               Sign in with your email and password.

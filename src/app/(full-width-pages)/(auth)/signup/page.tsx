@@ -2,8 +2,8 @@ import SignUpForm from "@/components/auth/SignUpForm";
 import { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Abaarso Tech University - Sign Up",
-  description: "Sign up for Abaarso Tech University",
+  title: "E-Sarif App - Sign Up",
+  description: "Sign up for E-Sarif App",
 };
 
 export default function SignUp() {

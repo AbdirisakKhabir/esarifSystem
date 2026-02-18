@@ -87,16 +87,9 @@ const AppHeader: React.FC = () => {
             <Image
               width={154}
               height={32}
-              className="dark:hidden"
-              src="./images/logo/logo.svg"
-              alt="Logo"
-            />
-            <Image
-              width={154}
-              height={32}
-              className="hidden dark:block"
-              src="./images/logo/logo-dark.svg"
-              alt="Logo"
+              src="/logo/App%20Size%20250x150-01.png"
+              alt="E-Sarif App Logo"
+              className="object-contain"
             />
           </Link>
 

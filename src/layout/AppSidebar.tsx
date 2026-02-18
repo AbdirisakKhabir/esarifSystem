@@ -6,16 +6,11 @@ import { usePathname } from "next/navigation";
 import { useSidebar } from "../context/SidebarContext";
 import { useAuth } from "../context/AuthContext";
 import {
-  BoxCubeIcon,
-  CalenderIcon,
   ChevronDownIcon,
   GridIcon,
   HorizontaLDots,
-  ListIcon,
   LockIcon,
-  PageIcon,
   PieChartIcon,
-  TableIcon,
   UserCircleIcon,
 } from "../icons/index";
 
@@ -37,12 +32,12 @@ type NavItem = {
   subItems?: SubItem[];
 };
 
-type MenuCategory = "academics" | "reports" | "activities";
+type MenuCategory = "main" | "activities";
 
 // --- Data Structures ---
 
-// Academics (top): Dashboard, Faculties, Departments, Courses, Classes, Admission, Attendance, Examinations
-const academicsItems: NavItem[] = [
+// Main: Dashboard, Members, Payments
+const mainItems: NavItem[] = [
   {
     icon: <GridIcon />,
     name: "Dashboard",
@@ -50,67 +45,16 @@ const academicsItems: NavItem[] = [
     permission: "dashboard.view",
   },
   {
-    icon: <BoxCubeIcon />,
-    name: "Faculties",
-    path: "/faculties",
-    permission: "faculties.view",
-  },
-  {
-    icon: <TableIcon />,
-    name: "Departments",
-    path: "/departments",
-    permission: "departments.view",
-  },
-  {
-    icon: <ListIcon />,
-    name: "Courses",
-    path: "/courses",
-    permission: "courses.view",
-  },
-  {
-    icon: <CalenderIcon />,
-    name: "Classes",
-    path: "/classes",
-    permission: "classes.view",
-  },
-  {
-    icon: <PageIcon />,
-    name: "Admission",
-    path: "/admission",
-    permission: "admission.view",
+    icon: <UserCircleIcon />,
+    name: "Members",
+    path: "/members",
+    permission: "members.view",
   },
   {
     icon: <PieChartIcon />,
-    name: "Attendance",
-    path: "/attendance",
-    permission: "attendance.view",
-  },
-  {
-    icon: <ListIcon />,
-    name: "Examinations",
-    path: "/examinations",
-    permission: "examinations.view",
-  },
-];
-
-const reportsItems: NavItem[] = [
-  {
-    icon: <PageIcon />,
-    name: "Admission Report",
-    path: "/reports/admission",
-    permission: "reports.view",
-  },
-  {
-    icon: <PieChartIcon />,
-    name: "Attendance Report",
-    path: "/reports/attendance",
-    permission: "reports.view",
-  },
-  {
-    icon: <ListIcon />,
-    name: "Exam Report",
-    path: "/reports/exam",
-    permission: "reports.view",
+    name: "Payments",
+    path: "/payments",
+    permission: "payments.view",
   },
 ];
 
@@ -162,8 +106,7 @@ const AppSidebar: React.FC = () => {
   const pathname = usePathname();
 
   // Filtered menus
-  const academicsNav = filterByPermission(academicsItems, hasPermission);
-  const reportsNav = filterByPermission(reportsItems, hasPermission);
+  const mainNav = filterByPermission(mainItems, hasPermission);
   const activitiesNav = filterByPermission(activitiesItems, hasPermission);
 
   // State
@@ -188,12 +131,11 @@ const AppSidebar: React.FC = () => {
   // Effect: Auto-open submenu based on current path
   useEffect(() => {
     let submenuMatched = false;
-    const categories: MenuCategory[] = ["academics", "reports", "activities"];
+    const categories: MenuCategory[] = ["main", "activities"];
 
     categories.forEach((menuType) => {
       const items =
-        menuType === "academics" ? academicsNav :
-        menuType === "reports" ? reportsNav : activitiesNav;
+        menuType === "main" ? mainNav : activitiesNav;
 
       items.forEach((nav, index) => {
         if (nav.subItems) {
@@ -210,7 +152,7 @@ const AppSidebar: React.FC = () => {
     if (!submenuMatched) {
       setOpenSubmenu(null);
     }
-  }, [pathname, isActive, academicsNav, reportsNav, activitiesNav]);
+  }, [pathname, isActive, mainNav, activitiesNav]);
 
   // Effect: Update height for transitions (measure after DOM update)
   useEffect(() => {
@@ -334,10 +276,10 @@ const AppSidebar: React.FC = () => {
       <div className={`py-8 flex ${!isExpanded && !isHovered ? "lg:justify-center" : "justify-start"}`}>
         <Link href="/">
           <Image
-            src="/logo/logo%20abaarso.png"
-            alt="Logo"
-            width={isExpanded || isHovered || isMobileOpen ? 160 : 40}
-            height={isExpanded || isHovered || isMobileOpen ? 44 : 40}
+            src="/logo/App%20Size%20250x150-01.png"
+            alt="E-Sarif App Logo"
+            width={isExpanded || isHovered || isMobileOpen ? 160 : 50}
+            height={isExpanded || isHovered || isMobileOpen ? 96 : 30}
             priority
             className="object-contain"
           />
@@ -347,27 +289,17 @@ const AppSidebar: React.FC = () => {
       <div className="flex flex-col overflow-y-auto duration-300 ease-linear no-scrollbar">
         <nav className="mb-6">
           <div className="flex flex-col gap-4">
-            {/* Academics Section (top) */}
-            {academicsNav.length > 0 && (
+            {/* Main Section */}
+            {mainNav.length > 0 && (
               <div>
                 <h2 className={`mb-4 text-xs uppercase flex text-gray-400 ${!isExpanded && !isHovered ? "lg:justify-center" : "justify-start"}`}>
-                  {isExpanded || isHovered || isMobileOpen ? "Academics" : <HorizontaLDots />}
+                  {isExpanded || isHovered || isMobileOpen ? "Main" : <HorizontaLDots />}
                 </h2>
-                {renderMenuItems(academicsNav, "academics")}
+                {renderMenuItems(mainNav, "main")}
               </div>
             )}
 
-            {/* Reports Section */}
-            {reportsNav.length > 0 && (
-              <div>
-                <h2 className={`mb-4 text-xs uppercase flex text-gray-400 ${!isExpanded && !isHovered ? "lg:justify-center" : "justify-start"}`}>
-                  {isExpanded || isHovered || isMobileOpen ? "Reports" : <HorizontaLDots />}
-                </h2>
-                {renderMenuItems(reportsNav, "reports")}
-              </div>
-            )}
-
-            {/* Activities Section (bottom): Users, Roles, Permissions */}
+            {/* Activities Section: Users, Roles, Permissions */}
             {activitiesNav.length > 0 && (
               <div>
                 <h2 className={`mb-4 text-xs uppercase flex text-gray-400 ${!isExpanded && !isHovered ? "lg:justify-center" : "justify-start"}`}>

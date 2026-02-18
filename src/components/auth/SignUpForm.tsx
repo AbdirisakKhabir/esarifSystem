@@ -104,10 +104,10 @@ export default function SignUpForm() {
           <div className="mb-5 sm:mb-8">
             <Link href="/" className="inline-block mb-5">
               <Image
-                src="/logo/logo%20abaarso.png"
-                alt="Logo"
+                src="/logo/App%20Size%20250x150-01.png"
+                alt="E-Sarif App Logo"
                 width={160}
-                height={44}
+                height={96}
                 className="object-contain h-10 w-auto"
                 priority
               />

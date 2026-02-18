@@ -2,14 +2,13 @@ import type { Metadata } from "next";
 import React from "react";
 import PageBreadCrumb from "@/components/common/PageBreadCrumb";
 import DashboardMetrics from "@/components/dashboard/DashboardMetrics";
-import RecentStudents from "@/components/dashboard/RecentStudents";
-import RecentAttendance from "@/components/dashboard/RecentAttendance";
-import StudentsByDepartment from "@/components/dashboard/StudentsByDepartment";
-import StudentsByStatus from "@/components/dashboard/StudentsByStatus";
+import RecentMembers from "@/components/dashboard/RecentMembers";
+import RecentPayments from "@/components/dashboard/RecentPayments";
+import PaymentsByStatus from "@/components/dashboard/PaymentsByStatus";
 
 export const metadata: Metadata = {
-  title: "Abaarso Tech University | Dashboard",
-  description: "Abaarso Tech University Dashboard",
+  title: "E-Sarif App | Dashboard",
+  description: "E-Sarif App - Your Trusted Money Exchange Partner",
 };
 
 export default function DashboardPage() {
@@ -22,19 +21,15 @@ export default function DashboardPage() {
         </div>
 
         <div className="col-span-12 lg:col-span-7">
-          <RecentStudents />
+          <RecentMembers />
         </div>
 
         <div className="col-span-12 lg:col-span-5">
-          <RecentAttendance />
+          <RecentPayments />
         </div>
 
-        <div className="col-span-12 lg:col-span-5">
-          <StudentsByDepartment />
-        </div>
-
-        <div className="col-span-12 lg:col-span-7">
-          <StudentsByStatus />
+        <div className="col-span-12">
+          <PaymentsByStatus />
         </div>
       </div>
     </div>

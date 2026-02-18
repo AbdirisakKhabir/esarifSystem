@@ -24,14 +24,14 @@ export default function AuthLayout({
                 <Link href="/" className="block mb-4">
                   <Image
                     width={200}
-                    height={55}
-                    src="/logo/logo%20abaarso.png"
-                    alt="Logo"
+                    height={120}
+                    src="/logo/App%20Size%20250x150-01.png"
+                    alt="E-Sarif App Logo"
                     className="object-contain"
                   />
                 </Link>
                 <p className="text-center text-gray-400 dark:text-white/60">
-                  Abaarso Tech University
+                  Your Trusted Money Exchange Partner
                 </p>
               </div>
             </div>
